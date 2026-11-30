@@ -169,6 +169,8 @@ body.adm .wrap{max-width:1080px;margin-left:224px;margin-right:0;padding:8px 28p
 .tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
 .tbl th{text-align:left;font-size:12.5px;color:var(--sub);font-weight:700;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
 .tbl td{padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl a.tel{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.tbl .nil{color:var(--sub)}
 .tbl tbody tr:last-child td{border-bottom:0}
 .tbl tbody tr{cursor:pointer}
 .tbl tbody tr:hover{background:var(--bg)}
@@ -540,11 +542,11 @@ body.adm .wrap{max-width:1080px;margin-left:224px;margin-right:0;padding:8px 28p
 <!-- ============ 관리자: 교육생 관리 ============ -->
 <section id="view-a-members" class="view">
   <div class="pg-head"><h2 class="pg">교육생 관리</h2><span class="count-pill" id="memCount"></span></div>
-  <p class="qhelp" style="margin:6px 0 0">이름을 누르면 한 사람씩 관리할 수 있어요. (비밀번호·출석·메모·설문 응답)</p>
+  <p class="qhelp" style="margin:6px 0 0">이름을 누르면 한 사람씩 관리할 수 있어요. (비밀번호·출석·연락처·메모·설문 응답) 연락처를 누르면 전화를 걸 수 있어요.</p>
   <p class="warn" id="pwReveal" hidden></p>
   <div class="card tblwrap">
     <table class="tbl">
-      <thead><tr><th>이름</th><th>구분</th><th>설문</th><th>비밀번호</th><th>출석</th><th>마지막 로그인</th><th></th></tr></thead>
+      <thead><tr><th>이름</th><th>구분</th><th>연락처</th><th>설문</th><th>비밀번호</th><th>출석</th><th>마지막 로그인</th><th></th></tr></thead>
       <tbody id="memBody"></tbody>
     </table>
   </div>
@@ -1526,6 +1528,12 @@ body.adm .wrap{max-width:1080px;margin-left:224px;margin-right:0;padding:8px 28p
       var tr=el('tr');
       var td1=el('td'); td1.appendChild(el('b',null,a.id)); tr.appendChild(td1);
       tr.appendChild(el('td',null,a.role==='a'? '운영진':'교육생'));
+      var tdp=el('td');
+      if(a.phone){
+        var ph=el('a','tel',a.phone); ph.href='tel:'+a.phone.replace(/[^0-9+]/g,''); ph.title='누르면 전화 걸기';
+        ph.addEventListener('click',function(e){ e.stopPropagation(); }); tdp.appendChild(ph);
+      } else tdp.appendChild(el('span','nil','없음'));
+      tr.appendChild(tdp);
       var td3=el('td'); td3.appendChild(respOf(a.id)? pill('ok','제출') : pill('no','미제출')); tr.appendChild(td3);
       var td4=el('td'); td4.appendChild(a.locked? pill('bad','잠김') : (a.changed? pill('ok','본인 설정') : pill('no','처음 그대로'))); tr.appendChild(td4);
       tr.appendChild(el('td',null,a.attend.length+' / 7'));
@@ -1908,4 +1916,4 @@ body.adm .wrap{max-width:1080px;margin-left:224px;margin-right:0;padding:8px 28p
   }else route();
 })();
 </script>
-<!-- build:20261126093620 --></body></html>
+<!-- build:20261130093040 --></body></html>
