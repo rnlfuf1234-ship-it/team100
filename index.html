@@ -148,6 +148,55 @@ textarea{min-height:96px;resize:vertical}
 .pop-card h3{font-size:20px;font-weight:900;margin:12px 0 6px}
 #popBody{font-size:15px;color:var(--sub);margin:0;white-space:pre-wrap;word-break:keep-all}
 
+/* ---- 복습: 시험 · 외울 것 ---- */
+.study-btns{display:flex;gap:8px;margin-top:12px}
+.study-btns .btn{margin-top:0;font-size:15px;padding:12px 8px;min-height:48px}
+.study-state{font-size:13.5px;color:var(--sub);margin:4px 0 0}
+.study-state.ok{color:var(--ok);font-weight:700}
+.qz-q{font-size:16px;font-weight:700;margin:0 0 4px;line-height:1.5;word-break:keep-all;white-space:pre-wrap}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;box-sizing:border-box;border:1.5px solid var(--line);background:var(--card);color:var(--fg);
+  border-radius:12px;padding:12px 14px;font-size:15px;text-align:left;cursor:pointer;min-height:48px;margin-top:8px;line-height:1.5;word-break:keep-all}
+.opt .on{flex:0 0 24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--sub);box-sizing:border-box}
+.opt .ot{min-width:0;flex:1}
+.opt .tag2{flex:0 0 auto;font-size:12px;font-weight:900;white-space:nowrap}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt[aria-pressed="true"] .on{border-color:var(--accent);background:var(--accent);color:#fff}
+.opt:disabled{cursor:default;opacity:1;color:var(--fg)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .on{border-color:var(--ok);background:var(--ok);color:#fff}
+.opt.right .tag2{color:var(--ok)}
+.opt.wrong{border-color:var(--accent);background:var(--accent-soft)}
+.opt.wrong .on{border-color:var(--accent);background:var(--accent);color:#fff}
+.opt.wrong .tag2{color:var(--accent)}
+.qz-mark{display:inline-block;font-size:13px;font-weight:900;border-radius:6px;padding:2px 8px;margin:0 0 8px 6px}
+.qz-mark.o{background:var(--ok-soft);color:var(--ok)}
+.qz-mark.x{background:var(--accent-soft);color:var(--accent)}
+.qz-bar{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 68px);z-index:20;display:flex;align-items:center;gap:10px;margin-top:16px;
+  background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.qz-bar span{flex:1;min-width:0;font-size:14px;font-weight:700}
+.qz-bar .go{border:0;background:var(--brand);color:var(--on-brand);border-radius:10px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px;white-space:nowrap}
+.score{text-align:center}
+.score .big{font-size:46px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.2;margin:4px 0 0}
+.score .big small{font-size:20px;color:var(--sub);font-weight:700}
+.score p{margin:4px 0 0;font-size:14px;color:var(--sub)}
+.memo h3{font-size:16.5px;font-weight:900;margin:0 0 6px;line-height:1.4;word-break:keep-all}
+.memo ul{margin:6px 0 0;padding-left:20px}
+.memo li{font-size:14.5px;margin-top:6px;word-break:keep-all}
+.memo .mnote{font-size:13.5px;color:var(--sub);margin:0 0 4px;word-break:keep-all}
+.mtblwrap{overflow-x:auto;margin-top:10px}
+.mtbl{border-collapse:collapse;font-size:13.5px;width:100%}
+.mtbl th,.mtbl td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top;word-break:keep-all}
+.mtbl th{background:var(--bg);font-weight:700}
+.blank{font-weight:900;color:var(--accent);border-radius:4px;padding:0 2px}
+.memo.hide .blank{background:var(--accent-soft);color:transparent;cursor:pointer;user-select:none;outline:1.5px dashed var(--accent);outline-offset:-1px}
+.memo.hide .blank.show{color:var(--accent);background:transparent;outline:0}
+@media print{
+  .topbar,.nav,.adm-side,#busy,#toast,.noprint,#footNote{display:none!important}
+  .wrap,body.adm .wrap{max-width:none;margin:0;padding:0}
+  .card{break-inside:avoid;border-color:#bbb;margin-top:10px;padding:12px 14px}
+  .memo.hide .blank{color:#000;background:transparent;outline:0}
+}
+
 /* ---- 관리자 콘솔 ---- */
 .adm-side{position:fixed;left:0;top:0;bottom:0;width:224px;background:var(--side);color:var(--side-fg);display:flex;flex-direction:column;
   padding:18px 12px;box-sizing:border-box;z-index:35;overflow-y:auto}
@@ -228,6 +277,7 @@ body.adm .wrap{max-width:1080px;margin-left:224px;margin-right:0;padding:8px 28p
     <button type="button" data-v="a-dash">📊 대시보드</button>
     <button type="button" data-v="a-members">👥 교육생 관리</button>
     <button type="button" data-v="a-attend">✅ 참석 현황</button>
+    <button type="button" data-v="a-quiz">🎓 시험 결과</button>
     <button type="button" data-v="a-weeks">🗓 강의 관리</button>
     <button type="button" data-v="a-notice">📢 공지</button>
     <button type="button" data-v="a-survey">📝 설문 응답</button>
@@ -309,6 +359,7 @@ body.adm .wrap{max-width:1080px;margin-left:224px;margin-right:0;padding:8px 28p
     <div class="tx"><b id="nextTitle">다음 수업</b><p id="nextMsg"></p><p id="nextVote" style="font-weight:700"></p></div>
     <button type="button" class="go" id="nextGoBtn">참석 투표</button>
   </div>
+  <div id="studyBox"></div>
   <h2 class="sec">7주 커리큘럼</h2>
   <p class="qhelp" style="margin:4px 0 0">주차를 누르면 수업 내용·참석 투표·자료·댓글을 볼 수 있어요.</p>
   <div class="card" id="weekList"></div>
@@ -340,6 +391,7 @@ body.adm .wrap{max-width:1080px;margin-left:224px;margin-right:0;padding:8px 28p
     <p class="err" id="vtErr"></p>
     <button type="button" class="btn" id="vtSaveBtn" style="margin-top:10px" disabled>투표 저장하기</button>
   </div>
+  <div id="wkStudy"></div>
   <div class="card">
     <p class="qtitle sm">수업 내용</p>
     <div id="wkTable"></div>
@@ -356,6 +408,50 @@ body.adm .wrap{max-width:1080px;margin-left:224px;margin-right:0;padding:8px 28p
     <button type="button" class="btn sub" id="cmBtn">댓글 남기기</button>
     <p class="err" id="cmErr"></p>
   </div>
+</section>
+
+<!-- ============ 주차 시험 ============ -->
+<section id="view-quiz" class="view">
+  <button type="button" class="btn sub" id="qzBackBtn" style="margin-top:16px">← 홈으로</button>
+  <div class="card">
+    <span class="qnum" id="qzNum">1주차 시험</span>
+    <p class="qtitle" id="qzTitle"></p>
+    <p class="qhelp" id="qzIntro" style="margin:0;white-space:pre-wrap"></p>
+  </div>
+  <div class="card score" id="qzScore" hidden>
+    <p class="qtitle sm" style="margin:0" id="qzScoreHead">내 점수</p>
+    <p class="big" id="qzScoreBig"></p>
+    <p id="qzScoreMsg"></p>
+    <p id="qzScoreMeta"></p>
+    <div class="study-btns">
+      <button type="button" class="btn sub" id="qzMemoBtn">📒 외울 것 보기</button>
+      <button type="button" class="btn sub" id="qzRetryBtn">🔁 다시 풀기</button>
+    </div>
+    <div class="chips-row" id="qzFilter" style="justify-content:center;margin-top:14px">
+      <button type="button" class="chip" data-f="all" aria-pressed="true">전체 보기</button>
+      <button type="button" class="chip" data-f="wrong" aria-pressed="false">틀린 것만</button>
+    </div>
+  </div>
+  <div id="qzList"></div>
+  <p class="err" id="qzErr"></p>
+  <div class="qz-bar" id="qzBar"><span id="qzProg"></span><button type="button" class="go" id="qzSubmitBtn">제출하기</button></div>
+</section>
+
+<!-- ============ 외울 것 정리 ============ -->
+<section id="view-memo" class="view">
+  <button type="button" class="btn sub noprint" id="mmBackBtn" style="margin-top:16px">← 홈으로</button>
+  <div class="card">
+    <span class="qnum" id="mmNum">1주차 외울 것</span>
+    <p class="qtitle" id="mmTitle"></p>
+    <p class="qhelp" id="mmIntro" style="margin:0;white-space:pre-wrap"></p>
+    <div class="chips-row noprint" style="margin-top:12px">
+      <button type="button" class="chip" id="mmHideBtn" aria-pressed="false">🙈 가리고 외우기</button>
+      <button type="button" class="chip" id="mmPrintBtn">🖨 인쇄하기</button>
+    </div>
+    <p class="qhelp noprint" id="mmHideHelp" style="margin:10px 0 0" hidden>빨간 칸을 누르면 답이 보여요. 다시 누르면 가려져요.</p>
+  </div>
+  <div id="mmList" class="memo"></div>
+  <button type="button" class="btn noprint" id="mmQuizBtn">📝 시험 보러 가기</button>
 </section>
 
 <!-- ============ 사전 설문 ============ -->
@@ -640,6 +736,42 @@ body.adm .wrap{max-width:1080px;margin-left:224px;margin-right:0;padding:8px 28p
   </div>
 </section>
 
+<!-- ============ 관리자: 시험 결과 ============ -->
+<section id="view-a-quiz" class="view">
+  <div class="pg-head"><h2 class="pg">시험 결과</h2><span class="count-pill" id="aqCount"></span></div>
+  <p class="qhelp" style="margin:6px 0 0">교육생이 낸 주차 시험이에요. 점수와 정답률은 "처음 낸 답" 기준이에요. (다시 풀면 정답을 본 뒤라 점수가 올라가요)</p>
+  <div class="card" id="aqEmpty" hidden><p class="empty">아직 올라온 시험이 없어요.</p></div>
+  <div id="aqWrap">
+    <div class="card"><div class="chips-row" id="aqChips"></div></div>
+    <div class="card" id="aqPubCard">
+      <p class="qtitle sm" id="aqPubHead"></p>
+      <p class="qhelp" id="aqPubMsg" style="margin:0"></p>
+      <div class="study-btns">
+        <button type="button" class="btn sub" id="aqPrevMemo">📒 외울 것 미리 보기</button>
+        <button type="button" class="btn sub" id="aqPrevQuiz">📝 시험 미리 보기</button>
+      </div>
+      <button type="button" class="btn" id="aqPubBtn" style="margin-top:10px">교육생에게 공개하기</button>
+      <p class="err" id="aqPubErr"></p>
+    </div>
+    <div class="kpis" id="aqKpis"></div>
+    <div class="grid2">
+      <div class="card"><p class="qtitle sm">누가 냈나</p><div id="aqNames"></div></div>
+      <div class="card"><p class="qtitle sm">많이 틀린 문제 (다시 짚어 줄 것)</p><div id="aqHard"></div></div>
+    </div>
+    <h2 class="sec">교육생별 점수</h2>
+    <p class="qhelp" style="margin:4px 0 0">줄을 누르면 그 사람이 틀린 문제가 아래에 나와요.</p>
+    <div class="card tblwrap">
+      <table class="tbl">
+        <thead><tr><th>이름</th><th>처음 점수</th><th>최근 점수</th><th>낸 횟수</th><th>처음 낸 때</th><th>처음에 틀린 문제</th></tr></thead>
+        <tbody id="aqBody"></tbody>
+      </table>
+    </div>
+    <div class="card" id="aqOneCard" hidden><p class="qtitle sm" id="aqOneHead"></p><div id="aqOne"></div></div>
+    <h2 class="sec">문제별 정답률</h2>
+    <div class="card" id="aqQs"></div>
+  </div>
+</section>
+
 <!-- ============ 관리자: 강의 관리 ============ -->
 <section id="view-a-weeks" class="view">
   <h2 class="pg">강의 관리</h2>
@@ -761,7 +893,7 @@ body.adm .wrap{max-width:1080px;margin-left:224px;margin-right:0;padding:8px 28p
   // ---- 서버와 이야기하기 ----
   function setBusy(d){ busyN+=d; $('busy').hidden=busyN<=0; }
   function setToken(t){ token=t; try{ if(t) localStorage.setItem('team100_token',t); else localStorage.removeItem('team100_token'); }catch(e){} }
-  function clearSession(){ setToken(null); S=null; me=null; saved=null; loginHash=null; surveyDone=false; voteDraft=null; try{ localStorage.removeItem('team100_snap'); }catch(e){} }
+  function clearSession(){ setToken(null); S=null; me=null; saved=null; loginHash=null; surveyDone=false; voteDraft=null; quizDraft=null; try{ localStorage.removeItem('team100_snap'); }catch(e){} }
   async function api(req){
     if(token && req.action!=='login') req.token=token;
     setBusy(1);
@@ -862,17 +994,23 @@ body.adm .wrap{max-width:1080px;margin-left:224px;margin-right:0;padding:8px 28p
   }
 
   // ---- 화면 전환 ----
-  var ADMIN_VIEWS=['a-dash','a-members','a-member','a-attend','a-weeks','a-notice','a-survey'];
+  var ADMIN_VIEWS=['a-dash','a-members','a-member','a-attend','a-quiz','a-weeks','a-notice','a-survey'];
   var USER_VIEWS=['home','survey','materials','notice','account'];
-  var ALL_VIEWS=['boot','login','setpw','week'].concat(USER_VIEWS,ADMIN_VIEWS);
+  var ALL_VIEWS=['boot','login','setpw','week','quiz','memo'].concat(USER_VIEWS,ADMIN_VIEWS);
   function hashName(){ return (location.hash||'').replace('#',''); }
   function curWeek(){ var m=/^w([1-7])$/.exec(hashName()); return m? parseInt(m[1],10) : 0; }
+  function curQuiz(){ var m=/^quiz([1-7])$/.exec(hashName()); return m? parseInt(m[1],10) : 0; }
+  function curMemo(){ var m=/^memo([1-7])$/.exec(hashName()); return m? parseInt(m[1],10) : 0; }
+  function quizOf(n){ var q=S && S.quiz && S.quiz[String(n)]; return (q && q.q && q.q.length)? q : null; }
+  function memoOf(n){ var m=S && S.memo && S.memo[String(n)]; return (m && m.secs && m.secs.length)? m : null; }
   function mustSetPw(){ return !!(S && me && me.role==='t' && !S.me.changed); }
   function curView(){
     if(booting) return 'boot';
     if(!me) return 'login';
     if(mustSetPw()) return 'setpw';
     if(curWeek()) return 'week';
+    if(curQuiz() && quizOf(curQuiz())) return 'quiz';
+    if(curMemo() && memoOf(curMemo())) return 'memo';
     var h=hashName();
     if(ADMIN_VIEWS.indexOf(h)>=0){
       if(me.role!=='a') return 'home';
@@ -896,7 +1034,7 @@ body.adm .wrap{max-width:1080px;margin-left:224px;margin-right:0;padding:8px 28p
     $('adminOpenBtn').hidden=!(inApp && me.role==='a');
     $('footNote').hidden=adm;
     ALL_VIEWS.forEach(function(n){ $('view-'+n).classList.toggle('on', n===v); });
-    var navV=(v==='week')? 'home' : v;
+    var navV=(v==='week' || v==='quiz' || v==='memo')? 'home' : v;
     document.querySelectorAll('.nav button').forEach(function(b){ b.setAttribute('aria-current', b.getAttribute('data-v')===navV ? 'true':'false'); });
     var sideV=(v==='a-member')? 'a-members' : v;
     document.querySelectorAll('.adm-side button[data-v]').forEach(function(b){ b.setAttribute('aria-current', b.getAttribute('data-v')===sideV ? 'true':'false'); });
@@ -906,7 +1044,9 @@ body.adm .wrap{max-width:1080px;margin-left:224px;margin-right:0;padding:8px 28p
     if(v==='account') renderAccount();
     if(v==='setpw') $('spOldBox').hidden=!!loginHash;
     if(v==='a-member') renderMemberStatus();
-    var key=v+(v==='week'? curWeek():'')+(v==='a-member'? adminMember:'');
+    if(v==='quiz') renderQuiz(curQuiz());
+    if(v==='memo') renderMemo(curMemo());
+    var key=v+(v==='week'? curWeek():'')+(v==='quiz'? curQuiz():'')+(v==='memo'? curMemo():'')+(v==='a-member'? adminMember:'');
     if(key!==lastKey){ lastKey=key; window.scrollTo(0,0); }
   }
   function reallyGo(h){ if(hashName()!==h) location.hash=h; route(); }
@@ -945,7 +1085,7 @@ body.adm .wrap{max-width:1080px;margin-left:224px;margin-right:0;padding:8px 28p
     if(first && saved) fill(saved);
     refreshTodo();
     renderHome(); renderMats(); renderNotices(); renderAwSide();
-    if(me.role==='a'){ renderDash(); renderMembers(); renderAttend(); renderSurveyAdmin(); }
+    if(me.role==='a'){ renderDash(); renderMembers(); renderAttend(); renderQuizAdmin(); renderSurveyAdmin(); }
     route();
   }
 
@@ -1059,6 +1199,8 @@ body.adm .wrap{max-width:1080px;margin-left:224px;margin-right:0;padding:8px 28p
       $('nextVote').textContent='';
       $('nextGoBtn').hidden=true;
     }
+    var sb=$('studyBox'); sb.textContent='';
+    for(var w=1;w<=7;w++){ var c=studyCard(w,true); if(c) sb.appendChild(c); }
   }
   function refreshTodo(){
     var doneS=!!saved;
@@ -1141,6 +1283,7 @@ body.adm .wrap{max-width:1080px;margin-left:224px;margin-right:0;padding:8px 28p
     if(k.mk.length) extra('보강수업', k.mk.map(fmtD).join(' 또는 ')+(k.makeup? ' · '+k.makeup : ''));
     if(k.etc) extra('기타',k.etc);
     fillMats($('wkFiles'),n,false,'아직 올라온 자료가 없어요.');
+    var ws=$('wkStudy'); ws.textContent=''; var sc=studyCard(n,false); if(sc) ws.appendChild(sc);
     renderVote(n);
     renderComments(n);
   }
@@ -1231,6 +1374,178 @@ body.adm .wrap{max-width:1080px;margin-left:224px;margin-right:0;padding:8px 28p
   $('vtSaveBtn').addEventListener('click',function(){ saveVote(null); });
   $('vtEtcText').addEventListener('input',function(){ var n=curWeek(); if(!n || !S) return; draftFor(n).note=this.value; renderVoteState(n); });
   $('vtEtcText').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); saveVote(null); } });
+
+  // ---- 복습: 주차 시험 + 외울 것 정리 ----
+  // 문제와 정리 내용은 서버에서 로그인한 사람에게만 내려온다(S.quiz, S.memo). 정답·해설은 시험을 낸 뒤에만 온다.
+  var quizDraft=null;      // {week, ans:[], retake}  — 풀고 있는 답. 제출 전까지 이 기기에만 둔다.
+  var quizFilter='all';
+  function studyCard(n,onHome){
+    var q=quizOf(n), m=memoOf(n);
+    if(!q && !m) return null;
+    var c=el('div','card');
+    c.appendChild(el('p','qtitle sm',(onHome? '📒 '+n+'주차 복습 · '+wk(n).t : '📒 복습 — 외울 것 · 시험')));
+    var st=el('p','study-state');
+    if(q && q.mine){ st.className='study-state ok'; st.textContent='✅ 시험 제출 완료 · '+q.mine.total+'문제 중 '+q.mine.score+'개 맞음'; }
+    else if(q) st.textContent='수업 내용을 정리본으로 외우고, 시험('+q.q.length+'문제)을 풀어 보세요.';
+    else st.textContent='수업에서 꼭 외울 것을 한 장으로 정리했어요.';
+    c.appendChild(st);
+    if((q && q.pub===false) || (!q && m && m.pub!==true)) c.appendChild(el('p','study-state','🔒 미리 보기 — 아직 교육생에게는 안 보여요. (관리자 화면 → 시험 결과에서 공개)'));
+    var bx=el('div','study-btns');
+    if(m){ var b1=el('button','btn sub','📒 외울 것 정리'); b1.type='button'; b1.addEventListener('click',function(){ go('memo'+n); }); bx.appendChild(b1); }
+    if(q){ var b2=el('button','btn'+(q.mine? ' sub':''), q.mine? '📝 시험 결과 보기' : '📝 시험 보기'); b2.type='button'; b2.addEventListener('click',function(){ go('quiz'+n); }); bx.appendChild(b2); }
+    c.appendChild(bx);
+    return c;
+  }
+  function draftKey(){ return 'team100_quizdraft'; }
+  function saveDraft(){ try{ if(quizDraft && me) localStorage.setItem(draftKey(),JSON.stringify({id:me.name,d:quizDraft})); else localStorage.removeItem(draftKey()); }catch(e){} }
+  function loadDraft(n,len){
+    if(quizDraft && quizDraft.week===n && quizDraft.ans.length===len) return quizDraft;
+    var d=null;
+    try{ var o=JSON.parse(localStorage.getItem(draftKey())||'null'); if(o && me && o.id===me.name && o.d && o.d.week===n && Array.isArray(o.d.ans) && o.d.ans.length===len) d=o.d; }catch(e){}
+    return d;
+  }
+  function quizTaking(n){
+    var q=quizOf(n); if(!q) return false;
+    if(!q.mine) return true;
+    return !!(quizDraft && quizDraft.week===n && quizDraft.retake);
+  }
+  function quizProgress(n){
+    var q=quizOf(n), d=quizDraft, done=0;
+    if(!q || !d) return;
+    d.ans.forEach(function(v){ if(v>=0) done++; });
+    $('qzProg').textContent=q.q.length+'문제 중 '+done+'개 풀었어요';
+  }
+  function optBtn(i,j,text){
+    var b=el('button','opt'); b.type='button';
+    b.appendChild(el('span','on',String(j+1)));
+    b.appendChild(el('span','ot',text));
+    return b;
+  }
+  function renderQuiz(n){
+    var q=quizOf(n); if(!q || !S) return;
+    var taking=quizTaking(n), mine=q.mine;
+    $('qzNum').textContent=COHORT+' · '+n+'주차 시험';
+    $('qzTitle').textContent=q.title||(n+'주차 시험');
+    $('qzIntro').textContent=(q.by? q.by+' · ' : '')+'모두 '+q.q.length+'문제'+(q.intro? '\n'+q.intro : '');
+    hideMsg('qzErr');
+    if(taking){
+      var d=loadDraft(n,q.q.length);
+      if(!d){ d={week:n, ans:[], retake:!!mine}; for(var z=0;z<q.q.length;z++) d.ans.push(-1); }
+      quizDraft=d;
+    }
+    $('qzScore').hidden=taking;
+    $('qzBar').hidden=!taking;
+    if(!taking && mine){
+      var pct=Math.round(mine.score/Math.max(1,mine.total)*100);
+      $('qzScoreBig').textContent=''; $('qzScoreBig').appendChild(document.createTextNode(String(mine.score)));
+      $('qzScoreBig').appendChild(el('small',null,' / '+mine.total+'문제'));
+      $('qzScoreMsg').textContent=pct+'점 · '+(pct>=90? '아주 잘하셨어요!' : pct>=70? '잘하셨어요. 틀린 것만 다시 보면 돼요.' : '틀린 문제의 해설을 읽고 한 번 더 풀어 보세요.');
+      $('qzScoreMeta').textContent=(mine.tries>1? '처음 점수 '+mine.first+'개 · '+mine.tries+'번째 제출 · ' : '')+'제출 '+fmtDT(mine.at)+' · 본인과 운영진만 볼 수 있어요';
+      $('qzMemoBtn').hidden=!memoOf(n);
+      document.querySelectorAll('#qzFilter .chip').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-f')===quizFilter? 'true':'false'); });
+    }
+    var list=$('qzList'); list.textContent='';
+    var shown=0;
+    q.q.forEach(function(x,i){
+      var my=taking? quizDraft.ans[i] : (mine && mine.answers[i]!=null? mine.answers[i] : -1);
+      var ok=!taking && typeof x.a==='number' && my===x.a;
+      if(!taking && quizFilter==='wrong' && ok) return;
+      shown++;
+      var c=el('div','card');
+      c.appendChild(el('span','qnum','문제 '+(i+1)+(x.c? ' · '+x.c : '')));
+      if(!taking && typeof x.a==='number') c.appendChild(el('span','qz-mark '+(ok? 'o':'x'), ok? '맞음' : (my<0? '안 풂' : '틀림')));
+      c.appendChild(el('p','qz-q',x.t));
+      var btns=[];
+      x.o.forEach(function(text,j){
+        var b=optBtn(i,j,text); btns.push(b);
+        if(taking){
+          b.setAttribute('aria-pressed', my===j? 'true':'false');
+          b.addEventListener('click',function(){
+            quizDraft.ans[i]=(quizDraft.ans[i]===j)? -1 : j;
+            btns.forEach(function(bb,k){ bb.setAttribute('aria-pressed', quizDraft.ans[i]===k? 'true':'false'); });
+            saveDraft(); quizProgress(n);
+          });
+        }else{
+          b.disabled=true;
+          if(typeof x.a==='number' && j===x.a){ b.classList.add('right'); b.appendChild(el('span','tag2', my===j? '정답 · 내 답' : '정답')); }
+          else if(my===j){ b.classList.add('wrong'); b.appendChild(el('span','tag2','내 답')); }
+        }
+        c.appendChild(b);
+      });
+      if(!taking && x.x){ var f=el('div','free'); f.appendChild(el('b',null,'해설')); f.appendChild(document.createTextNode(x.x)); c.appendChild(f); }
+      list.appendChild(c);
+    });
+    if(!taking && !shown){ var e=el('div','card'); e.appendChild(el('p','empty','틀린 문제가 없어요. 👍')); list.appendChild(e); }
+    if(taking) quizProgress(n);
+  }
+  $('qzBackBtn').addEventListener('click',function(){ go('home'); });
+  $('qzMemoBtn').addEventListener('click',function(){ var n=curQuiz(); if(n) go('memo'+n); });
+  $('qzRetryBtn').addEventListener('click',function(){
+    var n=curQuiz(), q=quizOf(n); if(!q) return;
+    showPopup({icon:'🔁', title:'다시 풀어 볼까요?', body:'빈 답안으로 처음부터 다시 풀어요.\n처음 점수는 그대로 남고, 새로 제출하면 최근 점수만 바뀌어요.', ok:'다시 풀기', alt:'그만두기',
+      onOk:function(){ quizDraft={week:n, ans:q.q.map(function(){ return -1; }), retake:true}; saveDraft(); renderQuiz(n); window.scrollTo(0,0); }});
+  });
+  document.querySelectorAll('#qzFilter .chip').forEach(function(b){
+    b.addEventListener('click',function(){ quizFilter=b.getAttribute('data-f'); var n=curQuiz(); if(n) renderQuiz(n); });
+  });
+  function sendQuiz(n){
+    var d=quizDraft, btn=$('qzSubmitBtn'); if(!d) return;
+    btn.disabled=true; btn.textContent='제출 중...';
+    api({action:'submitQuiz',week:n,answers:d.ans}).then(function(res){
+      btn.disabled=false; btn.textContent='제출하기';
+      if(!res.ok){ showMsg('qzErr','제출되지 않았어요. '+errText(res)+' 고른 답은 그대로 있으니 다시 눌러 주세요.'); return; }
+      quizDraft=null; saveDraft(); quizFilter='all';
+      applyData(res.data,false); window.scrollTo(0,0);
+      showPopup({icon:'🎉', title:'제출됐어요', body:res.quizTotal+'문제 중 '+res.quizScore+'개 맞았어요.\n\n아래에서 문제마다 정답과 해설을 볼 수 있어요.', ok:'결과 보기'});
+    });
+  }
+  $('qzSubmitBtn').addEventListener('click',function(){
+    var n=curQuiz(), d=quizDraft; if(!n || !d) return;
+    var left=[]; d.ans.forEach(function(v,i){ if(v<0) left.push(i+1); });
+    if(left.length===d.ans.length){ showPopup({icon:'✏️', title:'아직 푼 문제가 없어요', body:'문제마다 답을 하나씩 고른 뒤 제출해 주세요.', ok:'확인'}); return; }
+    showPopup({icon:'📝', title: left.length? '안 푼 문제가 '+left.length+'개 있어요' : '제출할까요?',
+      body: left.length? left.join(', ')+'번을 안 풀었어요.\n안 푼 문제는 틀린 것으로 채점돼요.' : '제출하면 바로 채점되고, 정답과 해설이 나와요.',
+      ok: left.length? '그래도 제출하기' : '제출하기', alt:'더 풀기', onOk:function(){ sendQuiz(n); }});
+  });
+
+  // 외울 것 정리: [[이렇게]] 감싼 말은 "가리고 외우기"에서 가려진다.
+  var memoHide=false;
+  function memoText(box,text){
+    String(text||'').split(/(\[\[.*?\]\])/).forEach(function(part){
+      var m=/^\[\[(.*)\]\]$/.exec(part);
+      if(m){ var s=el('span','blank',m[1]); s.addEventListener('click',function(){ if(memoHide) s.classList.toggle('show'); }); box.appendChild(s); }
+      else if(part) box.appendChild(document.createTextNode(part));
+    });
+    return box;
+  }
+  function renderMemo(n){
+    var m=memoOf(n); if(!m) return;
+    $('mmNum').textContent=COHORT+' · '+n+'주차 외울 것';
+    $('mmTitle').textContent=m.title||(n+'주차 외울 것 정리');
+    $('mmIntro').textContent=(m.by? m.by+(m.intro? '\n':'') : '')+(m.intro||'');
+    $('mmHideBtn').setAttribute('aria-pressed', memoHide? 'true':'false');
+    $('mmHideBtn').textContent=memoHide? '👀 다 보기' : '🙈 가리고 외우기';
+    $('mmHideHelp').hidden=!memoHide;
+    $('mmQuizBtn').hidden=!quizOf(n);
+    var list=$('mmList'); list.textContent=''; list.className='memo'+(memoHide? ' hide':'');
+    m.secs.forEach(function(s){
+      var c=el('div','card');
+      if(s.c) c.appendChild(el('span','qnum',s.c));
+      if(s.h) c.appendChild(el('h3',null,s.h));
+      if(s.note) c.appendChild(memoText(el('p','mnote'),s.note));
+      if(s.rows && s.rows.length){
+        var w=el('div','mtblwrap'), t=el('table','mtbl');
+        s.rows.forEach(function(r,ri){ var tr=el('tr'); r.forEach(function(cell){ tr.appendChild(memoText(el(ri===0? 'th':'td'),cell)); }); t.appendChild(tr); });
+        w.appendChild(t); c.appendChild(w);
+      }
+      if(s.items && s.items.length){ var ul=el('ul'); s.items.forEach(function(it){ ul.appendChild(memoText(el('li'),it)); }); c.appendChild(ul); }
+      list.appendChild(c);
+    });
+  }
+  $('mmBackBtn').addEventListener('click',function(){ go('home'); });
+  $('mmHideBtn').addEventListener('click',function(){ memoHide=!memoHide; var n=curMemo(); if(n) renderMemo(n); });
+  $('mmPrintBtn').addEventListener('click',function(){ window.print(); });
+  $('mmQuizBtn').addEventListener('click',function(){ var n=curMemo(); if(n) go('quiz'+n); });
 
   // ---- 확인 창(팝업) ----
   var popOkFn=null, popAltFn=null;
@@ -1510,6 +1825,16 @@ body.adm .wrap{max-width:1080px;margin-left:224px;margin-right:0;padding:8px 28p
       var voted={}; S.admin.votes.forEach(function(v){ if(v.week===next.w && v.main) voted[v.by]=1; });
       todo(next.w+'주차 참석 투표 안 한 교육생', tr.filter(function(a){ return !voted[a.id]; }).map(function(a){ return a.id; }),'a-attend');
     }
+    quizWeeks().forEach(function(n){
+      if(!quizOf(n).pub){
+        var pw=el('div','free'); pw.appendChild(el('b',null,n+'주차 시험 · 외울 것 정리'));
+        pw.appendChild(document.createTextNode('아직 교육생에게 공개하지 않았어요. 확인하고 공개해 주세요.'));
+        pw.style.cursor='pointer'; pw.addEventListener('click',function(){ go('a-quiz'); }); td.appendChild(pw);
+        return;
+      }
+      var rm=quizResMap(n);
+      todo(n+'주차 시험 안 낸 교육생', tr.filter(function(a){ return !rm[a.id]; }).map(function(a){ return a.id; }),'a-quiz');
+    });
     if(!S.me.changed){
       var w=el('div','free'); w.appendChild(el('b',null,'관리자 비밀번호'));
       w.appendChild(document.createTextNode('처음 비밀번호 그대로예요. 안전하게 "내 비밀번호"에서 바꿔 주세요.'));
@@ -1589,6 +1914,11 @@ body.adm .wrap{max-width:1080px;margin-left:224px;margin-right:0;padding:8px 28p
     bd.appendChild(a.changed? pill('ok','비밀번호 본인 설정') : pill('no','처음 비밀번호 그대로'));
     if(a.locked) bd.appendChild(pill('bad','잠김'));
     bd.appendChild(pill('no','출석 '+a.attend.length+' / 7'));
+    if(a.role==='t') quizWeeks().forEach(function(n){
+      if(!quizOf(n).pub) return;
+      var r=quizResMap(n)[a.id];
+      bd.appendChild(r? pill('ok',n+'주차 시험 '+r.first+' / '+quizOf(n).q.length) : pill('no',n+'주차 시험 안 냄'));
+    });
     $('mMeta').textContent='마지막 로그인: '+(fmtDT(a.lastLogin)||'아직 없음')+' · 비밀번호 바뀐 때: '+(fmtDT(a.updatedAt)||'-');
     $('mPwStatus').textContent = a.locked? '비밀번호를 여러 번 틀려 잠겨 있어요. 잠금을 풀거나 새 비밀번호를 정해 주세요.' :
       (a.changed? '본인이 직접 정한 비밀번호를 쓰고 있어요.' : '운영진이 준 처음 비밀번호 그대로예요. (처음 로그인하면 본인이 새로 정해요)');
@@ -1873,6 +2203,143 @@ body.adm .wrap{max-width:1080px;margin-left:224px;margin-right:0;padding:8px 28p
     if(!tr.length){ var er=el('tr'), ec=el('td',null,'교육생이 없어요.'); ec.colSpan=9; er.appendChild(ec); xb.appendChild(er); }
   }
 
+  // ---- 관리자: 시험 결과 (처음 낸 답 기준으로 본다) ----
+  var aqWeek=0, aqWho=null;
+  function quizWeeks(){ var a=[]; for(var n=1;n<=7;n++) if(quizOf(n)) a.push(n); return a; }
+  function quizResMap(n){ var m={}; ((S.admin && S.admin.quizres)||[]).forEach(function(r){ if(r.week===n) m[r.by]=r; }); return m; }
+  function wrongNums(q,ans){ var out=[]; q.q.forEach(function(x,i){ if((ans||[])[i]!==x.a) out.push(i+1); }); return out; }
+  function shortText(t,n){ t=String(t||'').replace(/\s+/g,' '); return t.length>n? t.slice(0,n)+'…' : t; }
+  function renderQuizAdmin(){
+    if(!S || !S.admin) return;
+    var weeks=quizWeeks(), tr=trainees();
+    $('aqEmpty').hidden=!!weeks.length; $('aqWrap').hidden=!weeks.length;
+    if(!weeks.length){ $('aqCount').textContent=''; return; }
+    if(weeks.indexOf(aqWeek)<0) aqWeek=weeks[weeks.length-1];
+    var q=quizOf(aqWeek), res=quizResMap(aqWeek), total=q.q.length;
+    var doneT=tr.filter(function(a){ return !!res[a.id]; }), noneT=tr.filter(function(a){ return !res[a.id]; });
+    $('aqCount').textContent=aqWeek+'주차 · 제출 '+doneT.length+' / '+tr.length+'명';
+    var chips=$('aqChips'); chips.textContent='';
+    weeks.forEach(function(n){
+      var b=el('button','chip',n+'주차 · '+wk(n).t); b.type='button';
+      b.setAttribute('aria-pressed', n===aqWeek? 'true':'false');
+      b.addEventListener('click',function(){ aqWeek=n; aqWho=null; renderQuizAdmin(); });
+      chips.appendChild(b);
+    });
+    // 공개 상태 (운영진이 먼저 보고, 괜찮으면 교육생에게 공개한다)
+    var pub=!!q.pub;
+    $('aqPubHead').textContent = pub? '🟢 '+aqWeek+'주차 시험 · 외울 것 정리가 교육생에게 공개돼 있어요' : '🔒 '+aqWeek+'주차 시험 · 외울 것 정리는 아직 교육생에게 안 보여요';
+    $('aqPubMsg').textContent = pub? '교육생 홈 화면에 "'+aqWeek+'주차 복습" 카드가 보이고, 시험을 보고 낼 수 있어요.' :
+      '지금은 운영진만 볼 수 있어요. 문제와 정리본을 먼저 확인해 주세요. 괜찮으면 아래 "교육생에게 공개하기"를 누르면 교육생 홈 화면에 나타나요.';
+    $('aqPubBtn').textContent = pub? '교육생에게서 숨기기' : '교육생에게 공개하기';
+    $('aqPubBtn').className = pub? 'btn sub' : 'btn';
+    $('aqPrevMemo').hidden=!memoOf(aqWeek);
+    hideMsg('aqPubErr');
+    // 요약 숫자
+    var firsts=doneT.map(function(a){ return res[a.id].first; }), sum=0;
+    firsts.forEach(function(v){ sum+=v; });
+    var kp=$('aqKpis'); kp.textContent='';
+    function kpi(val,label){ var k=el('div','kpi'); k.appendChild(el('b',null,val)); k.appendChild(el('span',null,label)); kp.appendChild(k); }
+    kpi(doneT.length+' / '+tr.length,'시험 낸 교육생');
+    kpi(firsts.length? (Math.round(sum/firsts.length*10)/10)+'개' : '-', '평균 맞은 수 ('+total+'문제 중)');
+    kpi(firsts.length? Math.max.apply(null,firsts)+'개' : '-','가장 높은 점수');
+    kpi(firsts.length? Math.min.apply(null,firsts)+'개' : '-','가장 낮은 점수');
+    // 누가 냈나
+    var nb=$('aqNames'); nb.textContent='';
+    nameGroup(nb,'아직 안 낸 사람',noneT.map(function(a){ return a.id; }),{hot:true,copy:true});
+    nameGroup(nb,'낸 사람',doneT.map(function(a){ return a.id; }));
+    // 문제별 통계
+    var stats=q.q.map(function(x,i){
+      var ok=0, picks=x.o.map(function(){ return 0; });
+      doneT.forEach(function(a){ var v=(res[a.id].firstAnswers||[])[i]; if(v===x.a) ok++; if(v>=0 && v<picks.length) picks[v]++; });
+      return {i:i, ok:ok, picks:picks};
+    });
+    var hb=$('aqHard'); hb.textContent='';
+    if(!doneT.length) hb.appendChild(el('p','empty','아직 낸 사람이 없어요.'));
+    else{
+      var hard=stats.filter(function(s){ return s.ok<doneT.length; }).sort(function(a,b){ return a.ok-b.ok || a.i-b.i; }).slice(0,6);
+      if(!hard.length) hb.appendChild(el('p','empty','모두가 다 맞혔어요. 👍'));
+      hard.forEach(function(s){
+        var r=el('div','trow');
+        r.appendChild(el('span','ttime','문제 '+(s.i+1)+' · '+doneT.length+'명 중 '+s.ok+'명 맞음'));
+        r.appendChild(el('span','ttext',shortText(q.q[s.i].t,70)));
+        hb.appendChild(r);
+      });
+    }
+    // 교육생별 점수
+    var body=$('aqBody'); body.textContent='';
+    var order=doneT.slice().sort(function(a,b){ return res[b.id].first-res[a.id].first || a.id.localeCompare(b.id); }).concat(noneT);
+    order.forEach(function(a){
+      var r=res[a.id], row=el('tr', a.id===aqWho? 'sel':'');
+      var c0=el('td'); c0.appendChild(el('b',null,a.id)); row.appendChild(c0);
+      if(r){
+        var wn=wrongNums(q,r.firstAnswers);
+        row.appendChild(el('td','num',r.first+' / '+total));
+        row.appendChild(el('td','num',r.score+' / '+(r.total||total)));
+        row.appendChild(el('td','num',r.tries+'번'));
+        row.appendChild(el('td',null,fmtDT(r.firstAt||r.at)));
+        row.appendChild(el('td',null,wn.length? wn.join(', ')+'번' : '없음 (다 맞음)'));
+      }else{
+        var c1=el('td'); c1.appendChild(pill('no','아직 안 냄')); row.appendChild(c1);
+        row.appendChild(el('td','nil','-')); row.appendChild(el('td','nil','-')); row.appendChild(el('td','nil','-')); row.appendChild(el('td','nil','-'));
+      }
+      row.addEventListener('click',function(){ aqWho=(aqWho===a.id)? null : a.id; renderQuizAdmin(); if(aqWho) $('aqOneCard').scrollIntoView({block:'nearest'}); });
+      body.appendChild(row);
+    });
+    if(!order.length){ var er=el('tr'), ec=el('td',null,'교육생이 없어요.'); ec.colSpan=6; er.appendChild(ec); body.appendChild(er); }
+    // 한 사람이 틀린 문제
+    var oc=$('aqOneCard'), ob=$('aqOne'); ob.textContent='';
+    oc.hidden=!aqWho;
+    if(aqWho){
+      var r1=res[aqWho];
+      $('aqOneHead').textContent=aqWho+' 님 · '+aqWeek+'주차 시험'+(r1? ' — 처음 '+r1.first+' / '+total+(r1.tries>1? ' · 최근 '+r1.score+' / '+(r1.total||total)+' ('+r1.tries+'번 냄)' : '') : '');
+      if(!r1) ob.appendChild(el('p','empty','아직 시험을 내지 않았어요.'));
+      else{
+        var wl=wrongNums(q,r1.firstAnswers);
+        if(!wl.length) ob.appendChild(el('p','empty','처음부터 다 맞혔어요. 👍'));
+        wl.forEach(function(no){
+          var x=q.q[no-1], v=(r1.firstAnswers||[])[no-1], f=el('div','free');
+          f.appendChild(el('b',null,'문제 '+no+(x.c? ' · '+x.c : '')));
+          f.appendChild(document.createTextNode(x.t+'\n· 고른 답: '+(v>=0 && x.o[v]!=null? x.o[v] : '안 풂')+'\n· 정답: '+x.o[x.a]));
+          ob.appendChild(f);
+        });
+        var mb=el('button','rowbtn','이 교육생 관리 화면'); mb.type='button'; mb.style.marginTop='10px';
+        mb.addEventListener('click',function(){ openMember(aqWho); });
+        ob.appendChild(mb);
+      }
+    }
+    // 문제별 정답률
+    var qb=$('aqQs'); qb.textContent='';
+    stats.forEach(function(s){
+      var x=q.q[s.i], d=el('div','resp');
+      d.appendChild(el('div','name','문제 '+(s.i+1)+(x.c? ' · '+x.c : '')));
+      var t=el('div','meta',x.t); t.style.whiteSpace='pre-wrap'; t.style.color='var(--fg)'; t.style.fontSize='14.5px'; d.appendChild(t);
+      d.appendChild(el('div','meta','정답: '+x.o[x.a]));
+      var br=el('div','bar-row'), pct=doneT.length? Math.round(s.ok/doneT.length*100) : 0;
+      br.appendChild(el('span','bar-label', doneT.length? doneT.length+'명 중 '+s.ok+'명 맞음' : '아직 낸 사람 없음'));
+      var bt=el('span','bar-track'), bf=el('span','bar-fill'); bf.style.display='block'; bf.style.width=pct+'%'; bt.appendChild(bf); br.appendChild(bt);
+      br.appendChild(el('span','bar-n', doneT.length? pct+'%' : '-'));
+      d.appendChild(br);
+      var worst=-1; s.picks.forEach(function(c,j){ if(j!==x.a && c>0 && (worst<0 || c>s.picks[worst])) worst=j; });
+      if(worst>=0) d.appendChild(el('div','meta','많이 고른 오답: '+x.o[worst]+' ('+s.picks[worst]+'명)'));
+      qb.appendChild(d);
+    });
+  }
+
+  $('aqPrevQuiz').addEventListener('click',function(){ if(aqWeek) go('quiz'+aqWeek); });
+  $('aqPrevMemo').addEventListener('click',function(){ if(aqWeek) go('memo'+aqWeek); });
+  $('aqPubBtn').addEventListener('click',function(){
+    var n=aqWeek, q=quizOf(n); if(!q) return;
+    var pub=!!q.pub;
+    showPopup({icon: pub? '🔒':'📣', title: pub? '교육생에게서 숨길까요?' : '교육생에게 공개할까요?',
+      body: pub? '교육생 홈 화면에서 '+n+'주차 시험과 외울 것 정리가 사라져요.\n이미 낸 시험 결과는 그대로 남아요.' : '교육생 '+trainees().length+'명의 홈 화면에 '+n+'주차 시험과 외울 것 정리가 나타나요.',
+      ok: pub? '숨기기' : '공개하기', alt:'그만두기',
+      onOk:function(){
+        act({action:'setQuizPub',week:n,pub:!pub},{err:'aqPubErr',btn:$('aqPubBtn')}).then(function(res){
+          if(res) showPopup({icon:'✅', title: pub? '숨겼어요' : '공개했어요', body: pub? '이제 운영진만 볼 수 있어요.' : '교육생이 홈 화면에서 바로 볼 수 있어요.', ok:'확인'});
+        });
+      }});
+  });
+
   function renderSurveyAdmin(){
     var resp=S.admin.responses.slice().sort(function(a,b){return (b.updatedAt||'').localeCompare(a.updatedAt||'')});
     var trs=trainees(), gotN=trs.filter(function(a){ return !!respOf(a.id); }).map(function(a){ return a.id; }),
@@ -1916,4 +2383,4 @@ body.adm .wrap{max-width:1080px;margin-left:224px;margin-right:0;padding:8px 28p
   }else route();
 })();
 </script>
-<!-- build:20261130093040 --></body></html>
+<!-- build:20261130165140 --></body></html>
